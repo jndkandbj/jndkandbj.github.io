@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jieking | AI 应用交付与企业智能化实施</title>
+  <meta name="description" content="jieking 的求职主页，关注 AI 应用交付与企业智能化实施，展示客户现场自动化交付、三个 GitHub 项目及工程经历。">
+  <style>
+    :root {
+      --bg-page: #F4F6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEFF4;
+      --bg-ink: #0D1520;
+      --text-primary: #0D1520;
+      --text-secondary: #435060;
+      --text-on-ink: #F4F6F8;
+      --text-on-ink-muted: #A9B7C6;
+      --accent: #0B6E8C;
+      --accent-hover: #08546C;
+      --thermal-warm: #C8522E;
+      --border-hairline: #D8E0E8;
+      --focus-ring: #0B6E8C;
+      --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      --text-heading: clamp(1.5rem, 2.4vw, 2rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --radius: 8px;
+      --max-w: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    main > section[id] {
+      scroll-margin-top: 88px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 160ms var(--ease);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--bg-ink);
+      color: var(--text-on-ink);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 246, 248, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 6px 3px;
+      transition: color 160ms var(--ease);
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-list a[aria-current="location"] {
+      color: var(--accent-hover);
+      box-shadow: inset 0 -2px 0 var(--accent);
+      font-weight: 700;
+    }
+
+    .header-inner > nav {
+      min-width: 0;
+    }
+
+    /* Hero */
+    .hero { padding:38px 0 34px; border-bottom:1px solid var(--border-hairline); background:linear-gradient(140deg,#FFFFFF 0%,#F4F6F8 78%); }
+    .hero-title { max-width:24ch; margin:0 0 12px; color:var(--text-primary); font-size:clamp(2rem,3.8vw,3rem); font-weight:800; letter-spacing:-.035em; line-height:1.16; }
+    .hero-bio { max-width:78ch; margin:0 0 16px; }
+    .hero-lead { margin:0 0 9px; color:var(--text-secondary); font-size:1rem; line-height:1.75; }
+    .hero-lead:last-child { margin-bottom:0; }
+    .hero-label { display:inline-block; min-width:5.2em; margin-right:5px; color:var(--accent-hover); font-size:var(--text-sm); font-weight:700; }
+    .hero-availability { margin:0 0 18px; color:var(--text-secondary); font-size:var(--text-sm); }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:0; }
+    .btn-primary { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border:1px solid var(--accent); border-radius:var(--radius); background:var(--accent); color:#fff; font-size:var(--text-sm); font-weight:650; text-decoration:none; transition:background-color 160ms var(--ease),border-color 160ms var(--ease); }
+    .btn-primary:hover { border-color:var(--accent-hover); background:var(--accent-hover); color:#fff; }
+    .hero-meta-link { color:var(--text-secondary); font-size:var(--text-sm); font-weight:500; }
+    .footer-link { color:var(--accent-hover); text-underline-offset:3px; }
+    /* Selected GitHub projects */
+    .repos-section { padding:42px 0 48px; background:#EEF2F6; border-bottom:1px solid var(--border-hairline); }
+    .repo-heading-row { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:22px; }
+    .repo-heading-copy { max-width:70ch; }
+    .section-heading { margin:0 0 8px; color:var(--text-primary); font-size:var(--text-heading); font-weight:750; letter-spacing:-.025em; line-height:1.2; }
+    .section-intro { max-width:65ch; margin:0 0 28px; color:var(--text-secondary); font-size:var(--text-body); }
+    .repo-heading-row .section-intro { margin:0; }
+    .repo-profile-link { display:inline-flex; flex:0 0 auto; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--border-hairline); border-radius:var(--radius); background:var(--bg-surface); color:var(--text-primary); font-size:var(--text-sm); font-weight:600; text-decoration:none; transition:border-color 160ms var(--ease),color 160ms var(--ease); }
+    .repo-profile-link:hover { border-color:var(--accent); color:var(--accent-hover); }
+    .repo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:stretch; }
+    .repo-card { display:flex; min-width:0; flex-direction:column; align-items:flex-start; padding:21px 20px 19px; border:1px solid #D7E0E8; border-top:3px solid var(--accent); border-radius:8px; background:var(--bg-surface); }
+    .repo-card:nth-child(2) { border-top-color:#416A91; }
+    .repo-card:nth-child(3) { border-top-color:var(--thermal-warm); }
+    .repo-icon { display:none; }
+    .repo-card:nth-child(2) .repo-icon { color:#416A91; }
+    .repo-card:nth-child(3) .repo-icon { color:var(--thermal-warm); }
+    .repo-role { margin:0 0 7px; color:var(--accent-hover); font-size:var(--text-sm); font-weight:650; }
+    .repo-card:nth-child(2) .repo-role { color:#385D7F; }
+    .repo-card:nth-child(3) .repo-role { color:#A44229; }
+    .repo-name { margin:0 0 4px; color:var(--text-primary); font-size:1.375rem; font-weight:750; letter-spacing:-.02em; line-height:1.3; overflow-wrap:anywhere; }
+    .repo-slug { margin:0 0 11px; color:#667487; font:500 var(--text-sm)/1.5 var(--font-mono); overflow-wrap:anywhere; }
+    .repo-desc { margin:0 0 14px; color:var(--text-secondary); font-size:var(--text-body); line-height:1.58; }
+    .repo-tech { width:100%; margin:auto 0 12px; padding-top:11px; border-top:1px solid var(--border-hairline); color:var(--text-secondary); font-size:var(--text-sm); line-height:1.5; }
+    .repo-tech strong { display:block; margin-bottom:3px; color:var(--text-primary); font-weight:700; }
+    .repo-link { display:inline-flex; align-items:center; gap:7px; color:var(--accent-hover); font-size:var(--text-sm); font-weight:700; text-decoration-thickness:1px; text-underline-offset:4px; }
+    .repo-card:nth-child(3) .repo-link { color:#A44229; }
+    /* Main Content Sections */
+    .content-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .projects-section { background:var(--bg-surface); }
+    .projects-section .section-intro { max-width:70ch; }
+    .projects-section .entry-row:first-child .entry-title { font-size:1.125rem; }
+    .projects-section .entry-row:first-child .entry-list { max-width:72ch; }
+    .projects-section .entry-row:first-child { padding:22px 24px; border:1px solid #D7E0E8; border-left:4px solid var(--accent); border-radius:8px; background:#F8FAFB; }
+    .projects-section .entry-row:first-child .entry-meta { color:var(--accent-hover); }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .entry-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .entry-row:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .entry-meta {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .entry-period {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .entry-title {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .entry-subtitle {
+      margin: 0 0 12px;
+      font-size: var(--text-sm);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .entry-list {
+      margin: 0;
+      padding-left: 18px;
+      max-width: 65ch;
+      color: var(--text-secondary);
+      font-size: var(--text-body);
+    }
+
+    .entry-list li + li {
+      margin-top: 7px;
+    }
+
+    .entry-note {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--thermal-warm);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      max-width: 65ch;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+    }
+
+    .skill-group {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .skill-name {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .skill-desc {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0 56px;
+      background: var(--bg-page);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-text {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Responsive navigation and project layout */
+    @media (max-width:760px) {
+      .entry-row { grid-template-columns:minmax(0,1fr); gap:8px; padding-top:18px; }
+      .header-inner { gap:12px; }
+      .nav-list { flex-wrap:wrap; gap:2px 14px; overflow:visible; }
+      .repo-heading-row { align-items:flex-start; flex-direction:column; gap:14px; }
+      .repo-heading-row .section-intro { margin:0; }
+      .hero { padding:30px 0 26px; }
+      .repo-grid { grid-template-columns:1fr; gap:10px; }
+      .repo-card { min-height:0; padding:20px; }
+      .repo-desc { max-width:65ch; }
+    }
+    @media (max-width:640px) {
+      .container { padding:0 16px; }
+      .header-inner { align-items:flex-start; flex-direction:column; justify-content:center; gap:4px; padding-top:10px; padding-bottom:9px; }
+      .header-inner > nav { width:100%; }
+      .nav-list { gap:0 12px; padding:2px 0 4px; }
+      .nav-list a { font-size:var(--text-sm); }
+      .hero-title { font-size:clamp(1.9rem,8vw,2.5rem); }
+      .repo-card { padding:19px 17px; }
+      .repo-icon { width:44px; height:44px; margin-bottom:10px; }
+      .repo-grid { gap:9px; }
+      .content-section { padding:40px 0; }
+      .repo-profile-link { min-height:42px; }
+      .projects-section .entry-row:first-child { padding:18px 16px; }
+      main > section[id] { scroll-margin-top:132px; }
+    }
+
+    /* Visual refinement: calm technical palette, stronger hierarchy, clearer reading surfaces */
+    :root {
+      --bg-page:#F3F6F7;
+      --bg-surface:#FFFFFF;
+      --bg-subtle:#E8F0F1;
+      --bg-ink:#102632;
+      --text-primary:#102632;
+      --text-secondary:#465B65;
+      --text-on-ink:#F5FAFA;
+      --text-on-ink-muted:#C0D0D4;
+      --accent:#147B83;
+      --accent-hover:#0D626B;
+      --thermal-warm:#B65B3C;
+      --border-hairline:#D8E2E5;
+      --radius:10px;
+      --max-w:1120px;
+    }
+
+    body {
+      background:var(--bg-page);
+      line-height:1.7;
+      letter-spacing:-.006em;
+    }
+
+    .site-header {
+      background:rgba(255,255,255,.94);
+      border-bottom-color:#DCE5E7;
+      box-shadow:0 5px 20px rgba(16,38,50,.045);
+    }
+
+    .header-inner { min-height:70px; }
+    .brand { font-size:1.35rem; letter-spacing:-.04em; }
+    .nav-list { gap:20px; }
+    .nav-list a { min-height:42px; transition:color 160ms var(--ease),background-color 160ms var(--ease); }
+    .nav-list a[aria-current="location"] { border-radius:5px 5px 0 0; }
+
+    .hero {
+      padding:52px 0 46px;
+      border-bottom:0;
+      background:
+        radial-gradient(ellipse at 87% 8%,rgba(77,171,171,.20),transparent 32%),
+        linear-gradient(118deg,#102632 0%,#173A45 64%,#15525A 100%);
+      color:var(--text-on-ink);
+    }
+
+    .hero-title {
+      max-width:none;
+      margin-bottom:18px;
+      color:var(--text-on-ink);
+      font-size:clamp(2.3rem,4.2vw,3.25rem);
+      letter-spacing:-.045em;
+    }
+
+    .hero-bio { max-width:80ch; margin-bottom:20px; }
+    .hero-lead { color:#D8E4E6; line-height:1.78; }
+    .hero-label { color:#7ED2CE; }
+    .hero-availability { margin-bottom:20px; color:#C7D6D9; }
+    .hero-actions { gap:12px 16px; }
+    .btn-primary {
+      min-height:46px;
+      padding:10px 18px;
+      border-color:#F4FAFA;
+      border-radius:7px;
+      background:#F4FAFA;
+      color:#102632;
+      font-weight:700;
+      box-shadow:0 5px 14px rgba(0,0,0,.12);
+    }
+    .btn-primary:hover { border-color:#D7EEED; background:#D7EEED; color:#102632; }
+    .hero-meta-link { color:#E0EBEC; text-underline-offset:4px; }
+    a.hero-meta-link[href^="mailto:"] {
+      padding:9px 12px;
+      border:1px solid rgba(224,235,236,.35);
+      border-radius:7px;
+      text-decoration:none;
+    }
+    a.hero-meta-link[href^="mailto:"]:hover { border-color:#A9D8D7; color:#FFFFFF; }
+
+    .repos-section {
+      padding:54px 0 58px;
+      background:#EAF0F2;
+      border-bottom-color:#D7E1E4;
+    }
+
+    .section-heading {
+      position:relative;
+      margin-bottom:12px;
+      font-size:clamp(1.55rem,2.5vw,2rem);
+      letter-spacing:-.035em;
+    }
+    .section-heading::after {
+      display:block;
+      width:38px;
+      height:3px;
+      margin-top:12px;
+      border-radius:2px;
+      background:var(--accent);
+      content:"";
+    }
+    .section-intro { margin-bottom:24px; line-height:1.7; }
+    .repo-heading-row { margin-bottom:24px; }
+    .repo-grid { gap:18px; }
+    .repo-card {
+      padding:23px 22px 21px;
+      border-color:#D4DFE2;
+      border-top-width:4px;
+      border-radius:11px;
+      box-shadow:0 5px 18px rgba(16,38,50,.045);
+      transition:transform 180ms var(--ease),box-shadow 180ms var(--ease),border-color 180ms var(--ease);
+    }
+    .repo-card:hover {
+      transform:translateY(-3px);
+      border-color:#BFCFD3;
+      box-shadow:0 12px 26px rgba(16,38,50,.09);
+    }
+    .repo-name { font-size:1.25rem; letter-spacing:-.025em; }
+    .repo-desc { line-height:1.68; }
+    .repo-tech { line-height:1.65; }
+    .repo-link { text-underline-offset:5px; }
+
+    .content-section {
+      padding:56px 0;
+      border-bottom-color:#DCE5E7;
+    }
+    .projects-section { background:#FFFFFF; }
+    #experience { background:#F7F9FA; }
+    #skills { background:#FFFFFF; }
+    #education { background:#F7F9FA; }
+    #research { background:#FFFFFF; }
+
+    .projects-section .entry-row:first-child {
+      padding:24px 26px;
+      border-color:#D6E1E4;
+      border-left:4px solid var(--accent);
+      border-radius:11px;
+      background:linear-gradient(115deg,#F5F9F9 0%,#FFFFFF 78%);
+      box-shadow:0 7px 20px rgba(16,38,50,.045);
+    }
+    .timeline-list { gap:24px; }
+    .entry-row { gap:28px; padding-top:25px; }
+    .entry-meta { color:#526771; line-height:1.6; }
+    .entry-period { color:var(--accent-hover); font-weight:700; }
+    .entry-title { margin-bottom:7px; letter-spacing:-.015em; }
+    .entry-subtitle { color:var(--accent-hover); }
+    .entry-list { line-height:1.72; }
+    .entry-list li + li { margin-top:8px; }
+    .entry-list li::marker { color:var(--accent); }
+    .entry-note { border-radius:0 8px 8px 0; }
+
+    .skills-grid { gap:26px 34px; }
+    .skill-group {
+      padding:17px 18px 18px;
+      border:1px solid #DFE7E9;
+      border-top:3px solid #8AB8BB;
+      border-radius:9px;
+      background:#FBFCFC;
+    }
+    .skill-name { margin-bottom:7px; }
+    .skill-desc { line-height:1.68; }
+
+    .site-footer {
+      padding:34px 0 42px;
+      background:#102632;
+    }
+    .site-footer .footer-text { color:#D0DDE0; }
+    .site-footer .footer-link { color:#8ED7D3; }
+    .site-footer .footer-link:hover { color:#FFFFFF; }
+
+    @media (max-width:760px) {
+      .header-inner { min-height:64px; }
+      .nav-list { gap:2px 12px; }
+      .hero { padding:42px 0 38px; }
+      .repo-grid { gap:13px; }
+      .content-section { padding:46px 0; }
+      .entry-row { gap:7px; }
+    }
+
+    @media (max-width:640px) {
+      .header-inner { padding-top:9px; padding-bottom:8px; }
+      .brand { font-size:1.28rem; }
+      .nav-list { gap:0 10px; }
+      .nav-list a { min-height:38px; font-size:.8125rem; }
+      .hero { padding:36px 0 32px; }
+      .hero-title { margin-bottom:15px; font-size:clamp(2rem,9vw,2.55rem); }
+      .hero-bio { margin-bottom:17px; }
+      .hero-lead { line-height:1.72; }
+      .hero-label { min-width:4.8em; }
+      .hero-actions { gap:10px 12px; }
+      .hero-meta-link { overflow-wrap:anywhere; }
+      .repos-section { padding:43px 0 46px; }
+      .repo-card { padding:20px 18px; }
+      .content-section { padding:42px 0; }
+      .projects-section .entry-row:first-child { padding:19px 17px; }
+      .skills-grid { grid-template-columns:1fr; gap:12px; }
+      .skill-group { padding:15px 16px 16px; }
+      .site-footer { padding:30px 0 34px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .repo-card { transition:none; }
+      .repo-card:hover { transform:none; }
+    }
+
+    /* Final pass: make the page read like a focused engineering profile */
+    .hero {
+      padding: 42px 0 44px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #F6F8F8;
+      color: var(--text-primary);
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 58px);
+    }
+    .hero-main { min-width: 0; max-width: 52ch; }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 15px;
+      color: var(--accent-hover);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: .025em;
+    }
+    .hero-kicker::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+    .hero-title {
+      margin: 0 0 15px;
+      color: var(--text-primary);
+      font-size: clamp(2.25rem, 4.2vw, 3.15rem);
+      font-weight: 780;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+    .hero-title span { color: var(--accent-hover); }
+    .hero-summary {
+      max-width: 48ch;
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 1.075rem;
+      line-height: 1.75;
+    }
+    .hero-availability {
+      margin: 0 0 20px;
+      color: #526771;
+      font-size: var(--text-sm);
+    }
+    .hero-actions { gap: 10px 15px; }
+    .btn-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: none;
+    }
+    .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: #fff; }
+    .hero-meta-link { color: var(--accent-hover); }
+    a.hero-meta-link[href^="mailto:"] {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.hero-meta-link[href^="mailto:"]:hover { color: var(--accent-hover); }
+    .hero-profile {
+      min-width: 0;
+      padding: 22px 24px 20px;
+      border: 1px solid #D9E3E5;
+      border-radius: 12px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(16,38,50,.055);
+    }
+    .profile-label {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--accent-hover);
+      font-size: .8125rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .profile-education-list { display: grid; gap: 11px; }
+    .profile-education {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 2px;
+      margin: 0;
+      color: var(--text-primary);
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+    .profile-school { font-weight: 700; }
+    .profile-degree { color: var(--text-secondary); font-size: .84rem; }
+    .profile-edu-period {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      color: #526771;
+      font-size: .78rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .profile-divider { height: 1px; margin: 17px 0 15px; background: var(--border-hairline); }
+    .profile-work-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .profile-work-list li {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: .83rem;
+      line-height: 1.5;
+    }
+    .profile-period { color: var(--text-primary); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+    .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .skill-group {
+      min-width: 0;
+      padding: 17px 18px 18px;
+      border: 1px solid #DFE7E9;
+      border-top: 2px solid #8AB8BB;
+      border-radius: 9px;
+      background: #FBFCFC;
+    }
+    .skill-name { margin-bottom: 6px; font-size: .96rem; }
+    .skill-desc { font-size: .875rem; line-height: 1.65; }
+
+    @media (max-width: 900px) {
+      .profile-work-list li { grid-template-columns: 94px minmax(0, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 25px; }
+      .hero-main { max-width: 66ch; }
+      .hero-profile { max-width: 680px; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 35px 0 36px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 25px; }
+      .hero-main { max-width: 66ch; }
+      .hero-profile { max-width: 680px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 30px 0 32px; }
+      .hero-title { font-size: clamp(2rem, 9vw, 2.55rem); }
+      .hero-summary { font-size: 1rem; }
+      .hero-profile { padding: 19px 17px 18px; }
+      .profile-work-list li { grid-template-columns: 94px minmax(0, 1fr); gap: 7px; font-size: .8rem; }
+      .skills-grid { grid-template-columns: 1fr; gap: 10px; }
+      .skill-group { padding: 15px 16px; }
+    }
+    @media (max-width: 420px) {
+      .profile-education { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+      .profile-edu-period { grid-column: 1; grid-row: auto; margin-top: 1px; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">jieking</a>
+      <nav aria-label="主导航">
+        <ul class="nav-list">
+          <li><a href="#projects" data-section-link>交付案例</a></li>
+          <li><a href="#repos" data-section-link>GitHub 项目</a></li>
+          <li><a href="#experience" data-section-link>实习经历</a></li>
+          <li><a href="#skills" data-section-link>专业技能</a></li>
+          <li><a href="#education" data-section-link>教育背景</a></li>
+          <li><a href="#research" data-section-link>科研经历</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-main">
+            <p class="hero-kicker">求职方向 / AI 应用交付 · 企业智能化实施</p>
+            <h1 class="hero-title">你好，我是 <span>jieking</span></h1>
+            <p class="hero-summary">有企业现场需求沟通、多系统自动化交付和工业仿真 AI 项目经历，关注将知识检索与自动化流程接入实际业务。</p>
+            <p class="hero-availability">长三角 / 珠三角 · 可实习或全职</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="mailto:2605509154@qq.com" aria-label="发送邮件至 2605509154@qq.com">2605509154@qq.com</a>
+              <a class="hero-meta-link" href="https://github.com/jndkandbj" target="_blank" rel="noopener noreferrer">GitHub @jndkandbj ↗</a>
+              <a class="hero-meta-link" href="#repos">查看 GitHub 项目</a>
+            </div>
+          </div>
+          <aside class="hero-profile" aria-label="教育和实习经历摘要">
+            <div>
+              <span class="profile-label">教育经历</span>
+              <div class="profile-education-list">
+                <div class="profile-education">
+                  <span class="profile-school">上海第二工业大学</span>
+                  <span class="profile-degree">材料与化工 · 硕士在读</span>
+                  <span class="profile-edu-period">预计 2027 年毕业</span>
+                </div>
+                <div class="profile-education">
+                  <span class="profile-school">重庆科技大学</span>
+                  <span class="profile-degree">能源与动力工程 · 本科</span>
+                  <span class="profile-edu-period">2019.09—2022.06</span>
+                </div>
+              </div>
+            </div>
+            <div class="profile-divider" aria-hidden="true"></div>
+            <div>
+              <span class="profile-label">实习经历</span>
+              <ul class="profile-work-list">
+                <li><span class="profile-period">2026.09—12</span><span>上海知满科技 · FDE 实习生</span></li>
+                <li><span class="profile-period">2026.02—08</span><span>苏州粒盒科技 · AI / 工业仿真实习</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="content-section projects-section">
+      <div class="container">
+        <h2 class="section-heading">客户交付案例</h2>
+        <p class="section-intro">从需求梳理、流程设计到联调部署，先看一项已上线的多系统自动化交付，再看企业 Wiki 方案与测试。</p>
+
+        <div class="timeline-list" id="project-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2026.09 — 2026.12</span>
+              <span>已上线投入使用</span>
+            </div>
+            <div>
+              <h3 class="entry-title">账户权限管理自动化工作流</h3>
+              <p class="entry-subtitle">HRMS · 飞书 · CMDB · AD · Exchange 多系统集成</p>
+              <ul class="entry-list">
+                <li>独立梳理业务流程与泳道图，将需求拆解为入职、离职、转岗、资产领用、资产归还和资产变更 6 类业务流程。</li>
+                <li>基于自研工作流平台完成节点搭建与复杂条件分支配置，应用定时任务、循环处理、状态判断、失败重试与异常处理机制。</li>
+                <li>实现 HRMS 数据定时拉取、飞书交互卡片审批回调、CMDB 资产接口联动，以及 AD 账号与 Exchange 邮箱开通/禁用/删除所需标准化 Excel 文件的自动生成。</li>
+                <li>针对空数据、重复触发、审批拒绝、人员信息异常及执行失败设计兜底逻辑，独立完成代码校验、联调、测试用例设计、Bug 修复与客户环境部署。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2026.09 — 2026.12</span>
+              <span>方案调研与版本测试</span>
+            </div>
+            <div>
+              <h3 class="entry-title">企业 Wiki 技术方案与测试</h3>
+              <p class="entry-subtitle">RAG 检索评估 · WeKnora 参考技术路线</p>
+              <ul class="entry-list">
+                <li>针对客户原有 RAG 问答输出稳定性不足、跨文档关联及完整度有限的问题，调研知识切片、文件解析、向量检索、跨文档召回、大模型问答与权限控制环节。</li>
+                <li>选定开源项目 WeKnora 作为参考技术路线并分析源码，结合客户场景输出企业 Wiki 技术方案及汇报材料。</li>
+                <li>对客户环境中的部署版本开展功能与稳定性测试，记录现象、复现步骤、预期与实际结果并形成 Bug 清单协调研发修复。</li>
+              </ul>
+              <p class="entry-note">
+                职责边界说明：受平台开发权限限制，本项目仅承担技术调研、方案设计与部署版本测试，未直接参与 Wiki 代码开发；项目因产品成熟度、开发质量及协作问题未正式交付。
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="repos" class="repos-section">
+      <div class="container">
+        <div class="repo-heading-row">
+          <div class="repo-heading-copy">
+            <h2 class="section-heading">GitHub 项目</h2>
+            <p class="section-intro">三个仓库分别解决本地知识工作流、仿真知识检索和 GPU 测试报告问题，重点说明项目用途与采用的技术。</p>
+          </div>
+          <a class="repo-profile-link" href="https://github.com/jndkandbj" target="_blank" rel="noopener noreferrer">GitHub 主页 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="repo-grid">
+          <article class="repo-card">
+            <svg class="repo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="7" width="26" height="32" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 15h12M12 21h12M12 27h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="30" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M40 36l4 4M31 30h6M34 27v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="repo-role">本地知识与 Agent 工作流</p>
+            <h3 class="repo-name">智枢智能工作台</h3>
+            <p class="repo-slug">agent_knowlage_DSL</p>
+            <p class="repo-desc">在 Windows 本地浏览器工作台管理知识库，将 RAG、Wiki、知识图谱和 Python 工作流接入可配置 Agent，并支持 MCP、Skills 与消息渠道。</p>
+            <p class="repo-tech"><strong>核心技术</strong>Python · RAG · Wiki · 知识图谱 · MCP · Skills</p>
+            <a class="repo-link" href="https://github.com/jndkandbj/agent_knowlage_DSL" target="_blank" rel="noopener noreferrer">打开项目仓库 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="repo-card">
+            <svg class="repo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 9h21l8 8v21H8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M29 9v9h8M14 24h17M14 30h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="34" r="7" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M40 39l4 4M33 34h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="repo-role">工业仿真知识助手原型</p>
+            <h3 class="repo-name">PartoX 知识助手</h3>
+            <p class="repo-slug">partox_agent</p>
+            <p class="repo-desc">整理仿真软件操作、工况参数、仿真方法与故障排查知识，规划问题路由和向量检索，帮助用户定位相关资料。</p>
+            <p class="repo-tech"><strong>核心技术</strong>JavaScript · Electron · 知识库 Agent · 向量检索</p>
+            <a class="repo-link" href="https://github.com/jndkandbj/partox_agent" target="_blank" rel="noopener noreferrer">打开项目仓库 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="repo-card">
+            <svg class="repo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M13 8h22l7 7v25H13z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M35 8v8h7M18 22h18M18 27h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 34h3l3-5 4 8 3-5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14h5M5 21h5M5 28h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="repo-role">GPU 仿真任务自动化</p>
+            <h3 class="repo-name">PartoX 自动测试脚本</h3>
+            <p class="repo-slug">automated-testing-script</p>
+            <p class="repo-desc">用 YAML 组织 GPU 仿真任务，串联排队、后处理、结果渲染和曲线统计，生成 PDF / PPTX 报告。</p>
+            <p class="repo-tech"><strong>核心技术</strong>Shell · Python · YAML · GPU 调度 · 报告生成</p>
+            <a class="repo-link" href="https://github.com/jndkandbj/automated-testing-script" target="_blank" rel="noopener noreferrer">打开项目仓库 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="content-section">
+      <div class="container">
+        <h2 class="section-heading">实习经历</h2>
+        <p class="section-intro">
+          参与工业仿真 AI 平台研发与半导体厂区客户现场工作，覆盖 Agent 能力建设、自动化测试和企业 AI 应用交付。
+        </p>
+        <div class="timeline-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2026.09 — 2026.12</span>
+              <span>上海知满科技有限公司</span><br>
+              <span>半导体垂直大模型公司</span>
+            </div>
+            <div>
+              <h3 class="entry-title">FDE 前沿部署工程师实习生</h3>
+              <p class="entry-subtitle">实习 3 个月 · 先进封装厂区驻场 1.5 个月</p>
+              <ul class="entry-list">
+                <li>参与半导体行业研究与客户调研，随团队拜访芯片第三方检测企业，独立输出泳道图并针对 AI 机械制图等需求开展技术可行性分析。</li>
+                <li>驻场先进封装企业 1.5 个月，对接 MES、SRE 等 IT 部门并主持需求沟通，承接账户权限管理、企业 Wiki 与 MES 运维智能体等现场需求。</li>
+                <li>负责现场平台问题排查、版本验证和交付文档整理。账户权限自动化的实施细节见上方交付案例。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2026.02 — 2026.08</span>
+              <span>苏州粒盒科技有限公司</span>
+            </div>
+            <div>
+              <h3 class="entry-title">AI / 工业仿真方向实习生</h3>
+              <p class="entry-subtitle">PartoX 多 GPU 自动测试平台 &amp; PartoX.sim 工业仿真 Agent</p>
+              <ul class="entry-list">
+                <li>参与设计多 GPU 自动测试调度流程，打通「仿真计算—资源监控—结果渲染—曲线统计—报告生成」链路，统一产出日志、CSV、截图与 PDF / PPTX 报告，并用 YAML 与模板目录解耦配置。</li>
+                <li>为仅渲染模式增加后处理并发控制、资源基线对比与失败任务继续处理能力，对启动失败、运行失败、后处理失败分类记录，提升可追溯性。</li>
+                <li>参与构建工业仿真 AI Agent：设计知识库检索、语义覆盖判断与 LLM 重排流程，建立待审核答案反馈闭环；开发基于 build123d 的自然语言 CAD 生成能力，输出 STEP / STL / GLB / PNG 及校验报告。</li>
+                <li>主导汽车典型流体工况案例开发，使用 PreonLab 与 PartoX 完成雨刮器刮水、门把手泼水、车门内流等仿真搭建与测试，并负责 CATIA 几何前处理与粒子参数多轮迭代调试。</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="content-section">
+      <div class="container">
+        <h2 class="section-heading">专业技能</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-name">AI 应用与知识检索</h3>
+            <p class="skill-desc">RAG 知识库、语义匹配、LLM 重排、Agent 工作流设计与提示词编排</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-name">企业系统集成与流程自动化</h3>
+            <p class="skill-desc">飞书开放平台、HTTP API，以及 HRMS、CMDB、AD、Exchange 对接；流程分支、定时任务、失败重试与异常处理</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-name">脚本开发与数据处理</h3>
+            <p class="skill-desc">Python、JavaScript / Node.js、Shell；YAML、XML、Markdown 配置处理与 Excel 模板生成</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-name">工程仿真与结果分析</h3>
+            <p class="skill-desc">PartoX、PreonLab、ParaView、VTK.js、build123d、COMSOL、Ansys Fluent；CFD 前后处理与结果分析</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-name">测试验证与工程交付</h3>
+            <p class="skill-desc">自动化测试、任务调度、日志与异常追踪、版本验证、联调部署及交付文档；Git、Linux、Electron</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="content-section">
+      <div class="container">
+        <h2 class="section-heading">教育背景</h2>
+        <div class="timeline-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2024.09 — 至今</span>
+              <span>2027 届硕士研究生</span>
+            </div>
+            <div>
+              <h3 class="entry-title">上海第二工业大学 · 材料与化工</h3>
+              <p class="entry-subtitle">研究方向：电池液冷板拓扑优化与强化传热；锂电池热管理深度强化学习控制策略</p>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2019.09 — 2022.06</span>
+              <span>本科</span>
+            </div>
+            <div>
+              <h3 class="entry-title">重庆科技大学 · 能源与动力工程</h3>
+              <p class="entry-list" style="padding-left:0;">主修课程：传热学、工程热力学、流体力学、机械制图、机械原理、工程燃烧学、机械设计、流体流动与传热。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="content-section">
+      <div class="container">
+        <h2 class="section-heading">科研经历</h2>
+        <p class="section-intro">
+          围绕新能源电池热管理展开多物理场数值仿真、拓扑优化与深度强化学习控制策略研究。
+        </p>
+        <div class="timeline-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2025.06 — 至今</span>
+              <span>负责人</span>
+            </div>
+            <div>
+              <h3 class="entry-title">流体-热耦合仿真环境中的深度强化学习控制研究</h3>
+              <ul class="entry-list">
+                <li>使用 Python 构建电池空气冷却系统多物理场耦合仿真环境（含流体动力学、传热学、电池热生成）。</li>
+                <li>设计基于 PPO 算法的深度强化学习控制框架，实现动态热负载下的自适应温度控制策略学习，探索超越传统规则与 PID 控制的智能热管理方向。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2025.01 — 2025.06</span>
+              <span>第一作者</span>
+            </div>
+            <div>
+              <h3 class="entry-title">电池液冷板拓扑优化与热性能提升研究</h3>
+              <ul class="entry-list">
+                <li>使用 COMSOL Multiphysics 构建液冷板二维共轭传热模型，以平均温度和压降最小为双目标进行拓扑优化求解，生成最优流道布局。</li>
+                <li>经 SolidWorks 三维重构后导入 Ansys Fluent 建立三维流固模型验证，定量对比新型拓扑流道与传统直通道在温度场与压力场上的性能优势。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text">jieking · 求职方向：AI 应用交付工程师 / 企业智能化实施工程师（长三角 / 珠三角，可实习或全职）</p>
+      <p class="footer-text"><a href="https://github.com/jndkandbj" target="_blank" rel="noopener noreferrer">GitHub: @jndkandbj</a></p>
+      <p class="footer-text"><a class="footer-link" href="mailto:2605509154@qq.com">邮箱：2605509154@qq.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const sectionLinks = [...document.querySelectorAll('[data-section-link]')];
+    const sections = sectionLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visibleSections.length) return;
+
+        const activeId = visibleSections[0].target.id;
+        sectionLinks.forEach((link) => {
+          if (link.hash === `#${activeId}`) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }, {
+        rootMargin: '-' + Math.ceil(document.querySelector('.site-header').getBoundingClientRect().height + 20) + 'px 0px -68% 0px',
+        threshold: 0
+      });
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
+  </script>
+
+</body>
+</html>
