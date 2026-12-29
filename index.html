@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>jieking | AI 应用交付与企业智能化实施</title>
-  <meta name="description" content="jieking 的求职主页，关注 AI 应用交付与企业智能化实施，展示客户现场自动化交付、三个 GitHub 项目及工程经历。">
+  <meta name="description" content="jieking 的求职主页，关注 AI 应用交付与企业智能化实施，置顶展示旗舰项目智枢智能工作台（Lattice）演示与功能亮点，并展示客户现场自动化交付、GitHub 项目及工程经历。">
   <style>
     :root {
       --bg-page: #F4F6F8;
@@ -187,6 +187,38 @@
     .btn-primary:hover { border-color:var(--accent-hover); background:var(--accent-hover); color:#fff; }
     .hero-meta-link { color:var(--text-secondary); font-size:var(--text-sm); font-weight:500; }
     .footer-link { color:var(--accent-hover); text-underline-offset:3px; }
+
+    /* Featured flagship project: Zhishu / Lattice */
+    .zhishu-section { padding:44px 0 48px; background:var(--bg-page); border-bottom:1px solid var(--border-hairline); }
+    .zhishu-card { overflow:hidden; border:1px solid #1C2E3E; border-radius:14px; background:linear-gradient(135deg,#0D1520 0%,#10222F 58%,#0B3A4A 100%); color:var(--text-on-ink); box-shadow:0 18px 44px rgba(13,21,32,.18); }
+    .zhishu-grid { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:34px; padding:34px; align-items:start; }
+    .zhishu-kicker { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:5px 11px; border:1px solid rgba(142,215,211,.45); border-radius:999px; color:#8ED7D3; font-size:var(--text-sm); font-weight:700; letter-spacing:.04em; }
+    .zhishu-title { margin:0 0 6px; font-size:clamp(1.9rem,3.4vw,2.6rem); font-weight:800; letter-spacing:-.03em; line-height:1.15; }
+    .zhishu-title span { color:#8ED7D3; }
+    .zhishu-slug { margin:0 0 14px; color:var(--text-on-ink-muted); font:500 var(--text-sm)/1.5 var(--font-mono); overflow-wrap:anywhere; }
+    .zhishu-lead { margin:0 0 18px; color:#D7E2EA; font-size:1.02rem; line-height:1.72; }
+    .zhishu-highlights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 22px; padding:0; list-style:none; }
+    .zhishu-highlights li { padding:12px 14px; border:1px solid rgba(169,183,198,.28); border-radius:10px; background:rgba(255,255,255,.045); color:#C9D6DF; font-size:var(--text-sm); line-height:1.6; }
+    .zhishu-highlights strong { display:block; margin-bottom:3px; color:#fff; font-size:.95rem; }
+    .zhishu-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .zhishu-btn { display:inline-flex; min-height:44px; align-items:center; padding:10px 17px; border-radius:var(--radius); background:#0E8CA8; color:#fff; font-size:var(--text-sm); font-weight:700; text-decoration:none; }
+    .zhishu-btn:hover { background:#0B6E8C; color:#fff; }
+    .zhishu-link { color:#8ED7D3; font-size:var(--text-sm); font-weight:650; text-underline-offset:4px; }
+    .zhishu-media { min-width:0; }
+    .zhishu-video-wrap { position:relative; overflow:hidden; aspect-ratio:16/9; border:1px solid rgba(169,183,198,.35); border-radius:12px; background:#060B11; }
+    .zhishu-video-wrap video { display:block; width:100%; height:100%; object-fit:contain; background:#060B11; }
+    .zhishu-video-placeholder { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center; color:var(--text-on-ink-muted); }
+    .zhishu-video-placeholder .play { display:grid; place-items:center; width:58px; height:58px; border:1px solid rgba(142,215,211,.55); border-radius:50%; color:#8ED7D3; font-size:1.25rem; }
+    .zhishu-video-placeholder strong { color:#fff; font-size:1rem; }
+    .zhishu-video-wrap.is-missing video { display:none; }
+    .zhishu-video-wrap.is-missing .zhishu-video-placeholder { display:flex; }
+    .zhishu-caption { margin:10px 2px 0; color:var(--text-on-ink-muted); font-size:var(--text-sm); line-height:1.6; }
+    .zhishu-caption code { color:#8ED7D3; font-family:var(--font-mono); }
+    .zhishu-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .zhishu-tags span { padding:4px 10px; border:1px solid rgba(169,183,198,.32); border-radius:999px; color:#C9D6DF; font-size:.8125rem; }
+    @media (max-width:900px) { .zhishu-grid { grid-template-columns:minmax(0,1fr); gap:24px; padding:26px 22px; } }
+    @media (max-width:560px) { .zhishu-highlights { grid-template-columns:minmax(0,1fr); } .zhishu-grid { padding:22px 18px; } }
+
     /* Selected GitHub projects */
     .repos-section { padding:42px 0 48px; background:#EEF2F6; border-bottom:1px solid var(--border-hairline); }
     .repo-heading-row { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:22px; }
@@ -749,6 +781,7 @@
       <a class="brand" href="#top">jieking</a>
       <nav aria-label="主导航">
         <ul class="nav-list">
+          <li><a href="#zhishu" data-section-link>智枢项目</a></li>
           <li><a href="#projects" data-section-link>交付案例</a></li>
           <li><a href="#repos" data-section-link>GitHub 项目</a></li>
           <li><a href="#experience" data-section-link>实习经历</a></li>
@@ -772,6 +805,7 @@
             <div class="hero-actions">
               <a class="btn-primary" href="mailto:2605509154@qq.com" aria-label="发送邮件至 2605509154@qq.com">2605509154@qq.com</a>
               <a class="hero-meta-link" href="https://github.com/jndkandbj" target="_blank" rel="noopener noreferrer">GitHub @jndkandbj ↗</a>
+              <a class="hero-meta-link" href="#zhishu">▶ 智枢旗舰项目演示</a>
               <a class="hero-meta-link" href="#repos">查看 GitHub 项目</a>
             </div>
           </div>
@@ -801,6 +835,52 @@
             </div>
           </aside>
         </div>
+      </div>
+    </section>
+
+
+    <section id="zhishu" class="zhishu-section" aria-labelledby="zhishu-heading">
+      <div class="container">
+        <article class="zhishu-card">
+          <div class="zhishu-grid">
+            <div>
+              <p class="zhishu-kicker">★ 旗舰项目 · 置顶展示</p>
+              <h2 class="zhishu-title" id="zhishu-heading">智枢智能工作台 <span>Lattice</span></h2>
+              <p class="zhishu-slug">github.com/jndkandbj/agent_knowlage_DSL</p>
+              <p class="zhishu-lead">我独立开发的企业级多智能体平台：把「知识库问答、多智能体协同、工作流串联、手机远程控制」装进一个可常驻部署的工作台，已部署到云服务器持续运行，并用真实采购案例跑通端到端演示。</p>
+              <ul class="zhishu-highlights">
+                <li><strong>两种多智能体模式</strong>默认智能体可临时派活给内置子智能体；专用智能体由用户绑定职责，放入工作流或自己的智能体中协同。</li>
+                <li><strong>知识库问答</strong>RAG + Wiki + 知识图谱，混合检索与重排，答案可追溯到文档来源。</li>
+                <li><strong>工作流串联</strong>Python 工作流编排多个智能体与业务逻辑，维护从改节点转为改提示词与任务指令。</li>
+                <li><strong>手机远程控制</strong>安卓端 + 加密中继（Relay）状态同步：发指令、看进度、审批工具调用，智能体不暴露公网端口。</li>
+                <li><strong>MCP / Skills / 渠道</strong>MCP 与 Skills 独立管理并绑定智能体；接入飞书、微信等消息渠道。</li>
+                <li><strong>安全与可控</strong>工具与文件变更审批、diff 预览与撤销、任务预算、运行状态保存与每日备份。</li>
+              </ul>
+              <div class="zhishu-actions">
+                <a class="zhishu-btn" href="https://github.com/jndkandbj/agent_knowlage_DSL" target="_blank" rel="noopener noreferrer">GitHub 项目仓库 ↗</a>
+                <a class="zhishu-link" href="zhishu-demo.mp4">演示视频直链</a>
+                <a class="zhishu-link" href="https://jarvis-phone-01v.pages.dev/" target="_blank" rel="noopener noreferrer">手机远程控制端 ↗</a>
+              </div>
+            </div>
+            <div class="zhishu-media">
+              <div class="zhishu-video-wrap" id="zhishu-video-wrap">
+                <video controls preload="metadata" playsinline aria-label="智枢智能工作台演示视频">
+                  <source src="zhishu-demo.mp4" type="video/mp4">
+                  您的浏览器不支持视频播放，可通过「演示视频直链」下载观看。
+                </video>
+                <div class="zhishu-video-placeholder" aria-hidden="true">
+                  <span class="play">▶</span>
+                  <strong>智枢演示视频</strong>
+                  <span>视频文件 <code>zhishu-demo.mp4</code> 上传到本站同目录后将在此播放</span>
+                </div>
+              </div>
+              <p class="zhishu-caption">三分钟演示路径：知识库问答 → 默认智能体派活子智能体 → 专用智能体工作流（采购案例）→ 手机端远程下达指令与审批。视频文件名为 <code>zhishu-demo.mp4</code>，与本页同目录部署。</p>
+              <div class="zhishu-tags" aria-label="智枢核心技术">
+                <span>Python</span><span>多智能体</span><span>RAG</span><span>知识图谱</span><span>MCP</span><span>Skills</span><span>工作流编排</span><span>加密中继</span><span>云服务器常驻部署</span>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -855,17 +935,17 @@
         <div class="repo-heading-row">
           <div class="repo-heading-copy">
             <h2 class="section-heading">GitHub 项目</h2>
-            <p class="section-intro">三个仓库分别解决本地知识工作流、仿真知识检索和 GPU 测试报告问题，重点说明项目用途与采用的技术。</p>
+            <p class="section-intro">旗舰项目智枢已在上方置顶专区重点展示；这里三个仓库分别解决多智能体工作台、仿真知识检索和 GPU 测试报告问题。</p>
           </div>
           <a class="repo-profile-link" href="https://github.com/jndkandbj" target="_blank" rel="noopener noreferrer">GitHub 主页 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="repo-grid">
           <article class="repo-card">
             <svg class="repo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="7" width="26" height="32" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 15h12M12 21h12M12 27h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="30" r="8" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M40 36l4 4M31 30h6M34 27v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <p class="repo-role">本地知识与 Agent 工作流</p>
+            <p class="repo-role">旗舰项目 · 企业级多智能体平台（见上方专区）</p>
             <h3 class="repo-name">智枢智能工作台</h3>
             <p class="repo-slug">agent_knowlage_DSL</p>
-            <p class="repo-desc">在 Windows 本地浏览器工作台管理知识库，将 RAG、Wiki、知识图谱和 Python 工作流接入可配置 Agent，并支持 MCP、Skills 与消息渠道。</p>
+            <p class="repo-desc">企业级多智能体平台：默认智能体派活、专用智能体协同、工作流串联、知识库问答与采购案例演示，支持手机远程控制（安卓端 + 加密中继），已常驻部署到云服务器。</p>
             <p class="repo-tech"><strong>核心技术</strong>Python · RAG · Wiki · 知识图谱 · MCP · Skills</p>
             <a class="repo-link" href="https://github.com/jndkandbj/agent_knowlage_DSL" target="_blank" rel="noopener noreferrer">打开项目仓库 <span aria-hidden="true">↗</span></a>
           </article>
@@ -1041,6 +1121,15 @@
   </footer>
 
   <script>
+    const zhishuWrap = document.getElementById('zhishu-video-wrap');
+    if (zhishuWrap) {
+      const zhishuSource = zhishuWrap.querySelector('source');
+      const markMissing = () => zhishuWrap.classList.add('is-missing');
+      if (zhishuSource) zhishuSource.addEventListener('error', markMissing);
+      const zhishuVideo = zhishuWrap.querySelector('video');
+      if (zhishuVideo) zhishuVideo.addEventListener('error', markMissing, true);
+    }
+
     const sectionLinks = [...document.querySelectorAll('[data-section-link]')];
     const sections = sectionLinks
       .map((link) => document.querySelector(link.getAttribute('href')))
